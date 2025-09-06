@@ -137,7 +137,7 @@ services:
   vllm:
     build:
       context: ./vllm
-    image: xoo4foo/zzvllm52:latest
+    image: xoo4foo/zzvllm54:latest
     runtime: nvidia
     deploy:
       resources:
@@ -169,7 +169,7 @@ services:
   vllm3:
     build:
       context: ./vllm3
-    image: xoo4foo/zzvllm52:latest
+    image: xoo4foo/zzvllm54:latest
     runtime: nvidia
     deploy:
       resources:

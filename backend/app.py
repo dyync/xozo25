@@ -499,7 +499,7 @@ async def default_vllm():
                 "ts": f'{datetime.now().strftime("%Y-%m-%d %H:%M:%S:%f")}',
                 "name": current_name,
                 "image_hf": "Qwen/Qwen2.5-1.5B-Instruct",
-                "image_vllm": "xoo4foo/zzvllm52:latest",
+                "image_vllm": "xoo4foo/zzvllm54:latest",
                 "uid": current_id,
                 "container_name": current_name,
                 "status": current_status,

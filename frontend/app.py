@@ -2066,7 +2066,7 @@ def create_app():
                                 vllmcontainer=gr.Textbox(value="container_vllm_xoo", label="vllmcontainer", info=f"Select a container name which is running vLLM"),
                                 # vllmcontainer=gr.Radio(["container_vllm_xoo", "container_vllm_oai", "Create New"], value="container_vllm_xoo", show_label=False, info="Select a vllms_prompt or create a new one. Where?"),
                                 port=gr.Slider(1370, 1380, step=1, value=1370, label="port", info=f"Choose a port."),
-                                image=gr.Textbox(value="xoo4foo/zzvllm52:latest", label="image", info=f"Dockerhub vLLM image"),
+                                image=gr.Textbox(value="xoo4foo/zzvllm54:latest", label="image", info=f"Dockerhub vLLM image"),
                                                                                 
                                 max_model_len=gr.Slider(1024, 8192, step=1024, value=4096, label="max_model_len", info=f"Model context length. If unspecified, will be automatically derived from the model config."),
                                 tensor_parallel_size=gr.Number(1, 8, value=2, label="tensor_parallel_size", info=f"Number of tensor parallel replicas."),
@@ -2892,7 +2892,7 @@ if __name__ == "__main__":
         vllm_start_response = requests.post(BACKEND_URL, json={
             "method":"load",
             "vllmcontainer":"container_vllm_xoo",
-            "image":"xoo4foo/zzvllm52:latest",
+            "image":"xoo4foo/zzvllm54:latest",
             "port":1370,
             "model":"Qwen/Qwen2.5-1.5B-Instruct",
             "tensor_parallel_size":2,
