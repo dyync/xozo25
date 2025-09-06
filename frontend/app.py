@@ -990,6 +990,29 @@ def image_generate(image_model,image_prompt,image_device,image_compute_type):
         logging.info(f'[image_generate] vllm_stop_response: {vllm_stop_response} ...')
 
 
+
+
+        vllm_list = requests.post(BACKEND_URL, json={
+            "method":"list"
+        }, timeout=60)
+
+        print(f'[image_generate] vllm_list: {vllm_list} ...')
+        logging.info(f'[image_generate] vllm_list: {vllm_list} ...')
+
+
+
+
+
+        vllm_start_response = requests.post(BACKEND_URL, json={
+            "method":"start",
+            "model":"container_image"
+        }, timeout=60)
+
+
+        print(f'[image_generate] vllm_start_response: {vllm_start_response} ...')
+        logging.info(f'[image_generate] vllm_start_response: {vllm_start_response} ...')
+
+
       
         IMAGE_URL = f'http://container_image:{os.getenv("IMAGE_PORT")}/generate'
 
@@ -1061,7 +1084,40 @@ def video_generate(video_prompt,video_image,video_model,video_device,video_compu
 
         print(f'[video_generate] vllm_stop_response: {vllm_stop_response} ...')
         logging.info(f'[video_generate] vllm_stop_response: {vllm_stop_response} ...')
-      
+
+
+
+
+
+        vllm_list = requests.post(BACKEND_URL, json={
+            "method":"list"
+        }, timeout=60)
+
+        print(f'[image_generate] vllm_list: {vllm_list} ...')
+        logging.info(f'[image_generate] vllm_list: {vllm_list} ...')
+
+
+
+
+
+        vllm_start_response = requests.post(BACKEND_URL, json={
+            "method":"start",
+            "model":"container_video"
+        }, timeout=60)
+
+
+        print(f'[image_generate] vllm_start_response: {vllm_start_response} ...')
+        logging.info(f'[image_generate] vllm_start_response: {vllm_start_response} ...')
+
+
+
+
+
+
+
+
+
+
         VIDEO_URL = f'http://container_video:{os.getenv("VIDEO_PORT")}/generate'
 
         print(f'[video_generate] VIDEO_URL ... {VIDEO_URL}')

@@ -594,6 +594,52 @@ async def stop_vllm_container():
         return 520
 
                 
+
+async def stop_video_container():
+    try:
+        print(f' -> stop_video_container')
+        res_container_list = client.containers.list(all=True)
+        print(f'-> stop_video_container mhmmhmhmh 1')
+        video_containers_running = [c for c in res_container_list if c.name.startswith("container_video") and c.status == "running"]
+        print(f'-> found total video running containers: {len(video_containers_running)}')
+        while len(video_containers_running) > 0:
+            print(f'stopping all vLLM containers...')
+            for video_container in video_containers_running:
+                print(f'-> stopping container {video_container.name}...')
+                video_container.stop()
+                video_container.wait()
+            res_container_list = client.containers.list(all=True)
+            video_containers_running = [c for c in res_container_list if c.name.startswith("container_video") and c.status == "running"]
+        print(f'-> all video containers stopped successfully')
+        return 200
+    except Exception as e:
+        print(f'-> error e: {e}') 
+        return 520
+
+                       
+
+async def stop_image_container():
+    try:
+        print(f' -> stop_image_container')
+        res_container_list = client.containers.list(all=True)
+        print(f'-> stop_image_container mhmmhmhmh 1')
+        image_containers_running = [c for c in res_container_list if c.name.startswith("container_image") and c.status == "running"]
+        print(f'-> found total image running containers: {len(image_containers_running)}')
+        while len(image_containers_running) > 0:
+            print(f'stopping all vLLM containers...')
+            for image_container in image_containers_running:
+                print(f'-> stopping container {image_container.name}...')
+                image_container.stop()
+                image_container.wait()
+            res_container_list = client.containers.list(all=True)
+            image_containers_running = [c for c in res_container_list if c.name.startswith("container_image") and c.status == "running"]
+        print(f'-> all image containers stopped successfully')
+        return 200
+    except Exception as e:
+        print(f'-> error e: {e}') 
+        return 520
+
+                
 @app.get("/")
 async def root():
     return f'Hello from server {os.getenv("BACKEND_PORT")}!'
@@ -740,6 +786,14 @@ async def fndocker(request: Request):
                 print(f'  * ! * ! *  stopping all vllm containers ....')
                 res_stop_vllm_container = await stop_vllm_container()
                 print(f'  * ! * ! *  stopping all vllm containers stopped! -> {res_stop_vllm_container}')
+
+                print(f'  * ! * ! *  stopping all video containers ....')
+                res_stop_video_container = await stop_video_container()
+                print(f'  * ! * ! *  stopping all video containers stopped! -> {res_stop_video_container}')
+
+                print(f'  * ! * ! *  stopping all image containers ....')
+                res_stop_image_container = await stop_image_container()
+                print(f'  * ! * ! *  stopping all image containers stopped! -> {res_stop_image_container}')
 
                 
                 print(f' * ! * ! * starting requested container .... ({req_data["vllmcontainer"]}) .....  ')
